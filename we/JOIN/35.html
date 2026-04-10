@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDL File1</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav>
+        <div class="navigation">
+            <ul>
+                <li><a href="index.html">HOME</a></li> 
+                <li><a href="../table.html">INDEX</a></li> 
+                <li><a class="active" href="../like.html">JOIN</a></li> 
+            </ul>
+        </div>
+    </nav>
+
+    <div id="table-section">
+        <h2 style="color: aliceblue;">JOIN</h2>
+        <div style="background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 25px rgba(213, 210, 210, 0.15); max-width: 800px; margin: 0 auto 40px;">
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: rgb(34, 34, 38);margin-bottom:3px;font-weight:600;"> Question:</p>
+            <p>Display employees who do not have managers.
+
+</p>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: rgb(34, 34, 38);margin-bottom:3px;font-weight:600;"> Answers</p>
+            <p>SELECT ENAME FROM SCOTT.EMP WHERE MGR IS NULL;
+</p>
+
+            <img src="../image/join/j35.png" alt="select Image 35" style="max-width: 100%; height: auto; margin-bottom: 25px; border-radius: 10px; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+           
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-col"><h3>Top Products</h3></div>
+        <div class="footer-col"><h3>Quick Links</h3></div>
+        <div class="footer-col"><h3>Features</h3></div>
+        <div class="footer-col"><h3>Resources</h3></div>
+        <div class="footer-col">
+            <h3>News Letter</h3>
+            <div class="subscribe">
+                <input type="email" placeholder="your Email address">
+                <a href="#" class="yellow" id="subscribe" onclick="myfunction()">SUBSCRIBE</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright 2024 All rights reserved|This is template is made by Mohit Rai</p>
+        </div>
+    </footer>
+
+    <script>
+        function myfunction(){
+         var a=confirm("You have subscribed us");
+         document.getElementById("subscribe").innerHTML(a);
+        } 
+    </script>
+</body>
+</html>
+
+
+
+

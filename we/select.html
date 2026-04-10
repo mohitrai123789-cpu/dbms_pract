@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- navigation -->
+     <nav>
+       
+        <div class="navigation">
+            <ul>
+                
+                  <li> <a  href="index.html">HOME</a></li> 
+                    <li><a class="active" href="table.html">INDEX</a></li>
+                 
+            </ul>
+        </div>
+    </nav>
+
+    <!-- table section -->
+    <div id="table-section" style="padding: 100px 8vw; background-color: aliceblue; min-height: 80vh;">
+        <h2 style="text-align: center; margin-bottom: 40px; color: rgb(250, 250, 252);margin-top:20px">SELECT</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Topic</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><a href="select/file1.html">Display all columns of the EMP table</a></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><a href="select/file2.html">Display EMPNO, ENAME, and SAL of all employees</a></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><a href="select/file3.html">Display unique job titles from EMP.</a></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><a href="select/file4.html">Display employee names along with their department numbers</a></td>
+                </tr>
+
+                 <tr>
+                    <td>5</td>
+                    <td><a href="select/file5.html">Display all department details</a></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td><a href="select/file6.html">Display distinct department numbers from EMP</a></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td><a href="select/file7.html">Display employee name and annual salary (SAL × 12).</a></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td><a href="select/file8.html">Display employee name, salary, and commission</a></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td><a href="select/file9.html">Display job and salary of all employees.</a></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td><a href="select/file10.html">Display employees along with their manager numbers</a></td>
+                </tr>
+                
+        </table>
+    </div>
+
+    <!-- footer -->
+    <footer>
+    <div class="footer-col">
+        <h3>Top Products</h3>
+        <li>Manage Reputation</li>
+        <li>Power Tools</li>
+        <li>Managed Website</li>
+        <li>Marketing service</li>
+    </div>
+    <div class="footer-col">
+        <h3>Quick Links</h3>
+        <li>Jobs</li>
+        <li>Brand Assets</li>
+        <li>Investor Relation</li>
+        <li>Terms of service</li>
+    </div>
+    <div class="footer-col">
+        <h3>Features</h3>
+        <li>Manage Reputation</li>
+        <li>Power Tools</li>
+        <li>Managed Website</li>
+        <li>Marketing service</li>
+    </div>
+    <div class="footer-col">
+        <h3>Resources</h3>
+        <li>Guides</li>
+        <li>Research</li>
+        <li>Experts</li>
+        <li>Marketing service</li>
+    </div>
+    <div class="footer-col">
+        <h3>News Letter</h3>
+        <p>You can trust us.we only send promo offers,</p>
+        <div class="subscribe">
+            <input type="email" placeholder="your Email address">
+            <a href="#" class="yellow" id="subscribe" onclick="myfunction()">SUBSCRIBE</a>
+
+        </div>
+
+    </div>
+    <div class="copyright">
+        <p>Copyright 2024 All rights reserved|This is template is made by Mohit Rai</p>
+
+    </div>
+ </footer>
+
+    <script>
+        function myfunction(){
+            var a=confirm("You have subscribed us");
+            document.getElementById("subscribe").innerHTML(a);
+        } 
+    </script>
+</body>
+</html>

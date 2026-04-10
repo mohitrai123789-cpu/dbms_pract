@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL/SQL Exceptions Practice</title>
+<link rel="stylesheet" href="../style.css">
+    <style>
+        /* Light theme systematic CSS matching plsqlif.html */
+        #table-section {
+            padding: 120px 8vw 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .q-number {
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-right: 15px;
+        }
+
+        .q-text {
+            color: #1f2937;
+            font-weight: 500;
+            font-size: 1.15rem;
+            display: inline;
+        }
+
+        .schema-note {
+            display: block;
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin: 8px 0 0 50px;
+            font-style: italic;
+        }
+
+        details {
+            margin-top: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        summary:hover {
+            background-color: rgb(76, 85, 205);
+        }
+
+        .answer-content {
+            padding: 20px;
+            background: #f8fafc;
+            color: #1e293b;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .user-output-area {
+            background: #f0f9ff;
+            border: 2px dashed #0ea5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 100px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #1e293b;
+        }
+
+        .user-output-area::before {
+            content: "PASTE YOUR OUTPUT HERE:";
+            display: block;
+            color: #0ea5e9;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .q-text {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="navigation">
+            <ul>
+                <li> <a href="index.html">HOME</a></li> 
+                <li><a href="table.html">INDEX</a></li>
+        <li><a class="active" href="../ddl.html">PL/SQL</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="table-section">
+        <h2 style="text-align: center; margin-bottom: 40px; color: #fafafc; margin-top:20px">PL/SQL EXCEPTION HANDLING</h2>
+
+       
+
+        <div class="question-card">
+            <span class="q-number">1</span>
+            <span class="q-text">Handle NO_DATA_FOUND exception while fetching employee details.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  v_name emp.ename%TYPE;
+BEGIN
+  SELECT ename INTO v_name FROM emp WHERE empno = 9999;
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    DBMS_OUTPUT.PUT_LINE('Error: Employee does not exist.');
+END;
+                </div>
+                <div class="user-output-area">Error: Employee does not exist.
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">2</span>
+            <span class="q-text">Handle TOO_MANY_ROWS exception.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  v_name emp.ename%TYPE;
+BEGIN
+  SELECT ename INTO v_name FROM emp WHERE deptno = 10;
+EXCEPTION
+  WHEN TOO_MANY_ROWS THEN
+    DBMS_OUTPUT.PUT_LINE('Error: Query returned more than one employee.');
+END;
+                </div>
+                <div class="user-output-area">
+Error: Query returned more than one employee.</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">3</span>
+            <span class="q-text">Handle ZERO_DIVIDE exception.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  v_num NUMBER := 10;
+  v_res NUMBER;
+BEGIN
+  v_res := v_num / 0;
+EXCEPTION
+  WHEN ZERO_DIVIDE THEN
+    DBMS_OUTPUT.PUT_LINE('Error: Cannot divide by zero.');
+END;
+                </div>
+                <div class="user-output-area">Error: Cannot divide by zero</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">4</span>
+            <span class="q-text">Handle VALUE_ERROR exception.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  v_num NUMBER(2);
+BEGIN
+  v_num := 150; 
+EXCEPTION
+  WHEN VALUE_ERROR THEN
+    DBMS_OUTPUT.PUT_LINE('Error: Arithmetic or conversion error occurred.');
+END;
+                </div>
+                <div class="user-output-area">
+Error: Arithmetic or conversion error occurred</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">5</span>
+            <span class="q-text">Use a generic WHEN OTHERS exception handler.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+BEGIN
+  -- Some code that might fail
+  UPDATE emp SET empno = 'ABC' WHERE empno = 7369;
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('An unexpected error occurred.');
+END;
+                </div>
+                <div class="user-output-area">An unexpected error occurred.
+</div>
+            </details>
+        </div>
+
+     
+
+        <div class="question-card">
+            <span class="q-number">6</span>
+            <span class="q-text">Display error code and message using SQLCODE and SQLERRM.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  v_code NUMBER;
+  v_msg  VARCHAR2(200);
+BEGIN
+  SELECT ename INTO v_msg FROM emp WHERE empno = 1;
+EXCEPTION
+  WHEN OTHERS THEN
+    v_code := SQLCODE;
+    v_msg  := SQLERRM;
+    DBMS_OUTPUT.PUT_LINE('Code: ' || v_code);
+    DBMS_OUTPUT.PUT_LINE('Message: ' || v_msg);
+END;
+                </div>
+                <div class="user-output-area">Code: 100
+Message: ORA-01403: no data found</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">7</span>
+            <span class="q-text">Capture and display error details when division by zero occurs.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+BEGIN
+  DBMS_OUTPUT.PUT_LINE(10/0);
+EXCEPTION
+  WHEN ZERO_DIVIDE THEN
+    DBMS_OUTPUT.PUT_LINE('Captured Error: ' || SQLERRM);
+END;
+                </div>
+                <div class="user-output-area">
+Captured Error: ORA-01476: divisor is equal to zero</div>
+            </details>
+        </div>
+
+      
+
+        <div class="question-card">
+            <span class="q-number">8</span>
+            <span class="q-text">Raise error if salary < 2000.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  v_sal NUMBER := 1500;
+BEGIN
+  IF v_sal < 2000 THEN
+    RAISE_APPLICATION_ERROR(-20001, 'Salary must be at least 2000.');
+  END IF;
+END;
+                </div>
+                <div class="user-output-area">https://docs.oracle.com/error-help/db/ora-20001/
+Error at Line: 1 Column: 1</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">9</span>
+            <span class="q-text">Validate employee age and raise error if age < 18.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  v_age NUMBER := 16;
+BEGIN
+  IF v_age < 18 THEN
+    RAISE_APPLICATION_ERROR(-20002, 'Underage employees not allowed.');
+  END IF;
+END;
+                </div>
+                <div class="user-output-area">ORA-20002: Underage employees not allowed.
+ORA-06512: at line 5</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">10</span>
+            <span class="q-text">Restrict update operation using RAISE_APPLICATION_ERROR.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+BEGIN
+
+  IF TO_CHAR(SYSDATE, 'DY') IN ('SAT', 'SUN') THEN
+    RAISE_APPLICATION_ERROR(-20003, 'Updates not allowed on weekends.');
+  END IF;
+END;
+                </div>
+                <div class="user-output-area">PL/SQL procedure successfully completed.</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">11</span>
+            <span class="q-text">Raise error when invalid department number is entered.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  v_dept NUMBER := 99;
+  v_dummy NUMBER;
+BEGIN
+  SELECT 1 INTO v_dummy FROM dept WHERE deptno = v_dept;
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    RAISE_APPLICATION_ERROR(-20004, 'Department ID is invalid.');
+END;
+                </div>
+                <div class="user-output-area">ORA-20004: Department ID is invalid.
+ORA-06512: at line 8</div>
+            </details>
+        </div>
+
+
+        <div class="question-card">
+            <span class="q-number">12</span>
+            <span class="q-text">Declare and handle a user-defined exception.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  e_my_exception EXCEPTION;
+  v_val NUMBER := 50;
+BEGIN
+  IF v_val > 40 THEN
+    RAISE e_my_exception;
+  END IF;
+EXCEPTION
+  WHEN e_my_exception THEN
+    DBMS_OUTPUT.PUT_LINE('Handled my custom exception.');
+END;
+                </div>
+                <div class="user-output-area">Handled my custom exception.</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">13</span>
+            <span class="q-text">Raise custom exception when salary exceeds limit.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  e_sal_limit EXCEPTION;
+  v_sal NUMBER := 6000;
+BEGIN
+  IF v_sal > 5000 THEN
+    RAISE e_sal_limit;
+  END IF;
+EXCEPTION
+  WHEN e_sal_limit THEN
+    DBMS_OUTPUT.PUT_LINE('Error: Salary exceeds allowed range.');
+END;
+                </div>
+                <div class="user-output-area">Error: Salary exceeds allowed range.</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">14</span>
+            <span class="q-text">Validate input and raise user-defined exception for invalid data.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  e_invalid_id EXCEPTION;
+  v_id NUMBER := -1;
+BEGIN
+  IF v_id <= 0 THEN
+    RAISE e_invalid_id;
+  END IF;
+EXCEPTION
+  WHEN e_invalid_id THEN
+    DBMS_OUTPUT.PUT_LINE('Validation Failed: ID cannot be negative or zero.');
+END;
+                </div>
+                <div class="user-output-area">Validation Failed: ID cannot be negative or zero</div>
+            </details>
+        </div>
+
+        
+
+        <div class="question-card">
+            <span class="q-number">15</span>
+            <span class="q-text">Catch an exception and re-raise it using RAISE.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+BEGIN
+  BEGIN
+    RAISE VALUE_ERROR;
+  EXCEPTION
+    WHEN VALUE_ERROR THEN
+      DBMS_OUTPUT.PUT_LINE('Inner: Logging error...');
+      RAISE; -- Re-raises to outer block or host environment
+  END;
+END;
+                </div>
+                <div class="user-output-area">ORA-06502: PL/SQL: value or conversion error
+ORA-06512: at line 7
+ORA-06512: at line 3</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">16</span>
+            <span class="q-text">Handle exception in inner block and re-raise to outer block.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  e_outer_err EXCEPTION;
+BEGIN
+  BEGIN
+     SELECT 1/0 FROM DUAL;
+  EXCEPTION
+     WHEN ZERO_DIVIDE THEN
+        DBMS_OUTPUT.PUT_LINE('Inner block handled division by zero.');
+        RAISE e_outer_err;
+  END;
+EXCEPTION
+  WHEN e_outer_err THEN
+    DBMS_OUTPUT.PUT_LINE('Outer block caught the re-raised signal.');
+END;
+                </div>
+                <div class="user-output-area">ORA-06550: line 5, column 6:
+PLS-00428: an INTO clause is expected in this SELECT statement</div>
+            </details>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="copyright">
+            <p>Copyright 2024 All rights reserved | This is template is made by Mohit Rai</p>
+        </div>
+    </footer>
+
+    <script>
+        function myfunction(){
+            confirm("You have subscribed us");
+        } 
+    </script>
+</body>
+</html>

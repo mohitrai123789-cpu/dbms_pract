@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL/SQL Triggers Practice</title>
+<link rel="stylesheet" href="../style.css">
+    <style>
+        /* Light theme systematic CSS matching plsqlif.html */
+        #table-section {
+            padding: 120px 8vw 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .q-number {
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-right: 15px;
+        }
+
+        .q-text {
+            color: #1f2937;
+            font-weight: 500;
+            font-size: 1.15rem;
+            display: inline;
+        }
+
+        .schema-note {
+            display: block;
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin: 8px 0 0 50px;
+            font-style: italic;
+        }
+
+        details {
+            margin-top: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        summary:hover {
+            background-color: rgb(76, 85, 205);
+        }
+
+        .answer-content {
+            padding: 20px;
+            background: #f8fafc;
+            color: #1e293b;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .user-output-area {
+            background: #f0f9ff;
+            border: 2px dashed #0ea5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 100px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #1e293b;
+        }
+
+        .user-output-area::before {
+            content: "PASTE YOUR OUTPUT HERE:";
+            display: block;
+            color: #0ea5e9;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .q-text {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="navigation">
+            <ul>
+                <li> <a href="main.html">HOME</a></li> 
+                <li><a href="table.html">INDEX</a></li>
+        <li><a class="active" href="/plsql.html">PL/SQL</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="table-section">
+        <h2 style="text-align: center; margin-bottom: 40px; color: #fafafc; margin-top:20px">PL/SQL TRIGGERS PRACTICE</h2>
+
+        <div class="question-card">
+            <span class="q-number">1</span>
+            <span class="q-text">Write a trigger to display a message whenever a record is inserted into EMP table.</span>
+            <span class="schema-note">(Trigger Basics)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_ins_msg
+AFTER INSERT ON emp
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('A new record has been inserted into EMP table.');
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_INS_MSG compiled</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">2</span>
+            <span class="q-text">Write a trigger that fires before inserting data into EMP table.</span>
+            <span class="schema-note">(BEFORE INSERT Trigger)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_bef_ins
+BEFORE INSERT ON emp
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Starting insertion process...');
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_BEF_INS compiled</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">3</span>
+            <span class="q-text">Write a trigger that fires after deleting a record from EMP table.</span>
+            <span class="schema-note">(AFTER DELETE Trigger)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_aft_del
+AFTER DELETE ON emp
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('An employee record was removed.');
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_AFT_DEL compiled</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">4</span>
+            <span class="q-text">Write a trigger to prevent deletion from EMP table.</span>
+            <span class="schema-note">(BEFORE DELETE Trigger)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_no_del
+BEFORE DELETE ON emp
+BEGIN
+  RAISE_APPLICATION_ERROR(-20001, 'Deletion from EMP table is strictly prohibited.');
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_NO_DEL compiled</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">5</span>
+            <span class="q-text">Write a trigger to display a message when employee salary is updated.</span>
+            <span class="schema-note">(AFTER UPDATE Trigger)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_aft_upd_sal
+AFTER UPDATE OF sal ON emp
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Salary information has been updated.');
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_AFT_UPD_SAL compiled</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">6</span>
+            <span class="q-text">Write a row-level trigger to display old and new salary when salary is updated.</span>
+            <span class="schema-note">(:OLD and :NEW)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_sal_diff
+AFTER UPDATE OF sal ON emp
+FOR EACH ROW
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Emp No: ' || :OLD.empno);
+  DBMS_OUTPUT.PUT_LINE('Old Salary: ' || :OLD.sal);
+  DBMS_OUTPUT.PUT_LINE('New Salary: ' || :NEW.sal);
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_SAL_DIFF compiled</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">7</span>
+            <span class="q-text">Write a trigger to restrict salary update if new salary is less than old salary.</span>
+            <span class="schema-note">(Row-Level Trigger + Validation)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_check_sal
+BEFORE UPDATE OF sal ON emp
+FOR EACH ROW
+BEGIN
+  IF :NEW.sal < :OLD.sal THEN
+    RAISE_APPLICATION_ERROR(-20002, 'New salary cannot be less than current salary.');
+  END IF;
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_CHECK_SAL compiled</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">8</span>
+            <span class="q-text">Write a trigger to automatically set hiredate while inserting employee record.</span>
+            <span class="schema-note">(BEFORE INSERT + :NEW)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_set_hiredate
+BEFORE INSERT ON emp
+FOR EACH ROW
+BEGIN
+  :NEW.hiredate := SYSDATE;
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_SET_HIREDATE compiled</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">9</span>
+            <span class="q-text">Write a trigger to increase salary by 5% before updating.</span>
+            <span class="schema-note">(BEFORE UPDATE Trigger)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_auto_hike
+BEFORE UPDATE OF sal ON emp
+FOR EACH ROW
+BEGIN
+  :NEW.sal := :NEW.sal * 1.05;
+END;
+/
+                </div>
+                <div class="user-output-area">
+Trigger TRG_AUTO_HIKE compiled</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">10</span>
+            <span class="q-text">Write a trigger to copy deleted records into another table (audit table).</span>
+            <span class="schema-note">(AFTER DELETE + Logging)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+
+CREATE OR REPLACE TRIGGER trg_audit_delete
+AFTER DELETE ON emp
+FOR EACH ROW
+BEGIN
+  INSERT INTO emp_audit (empno, ename, del_date)
+  VALUES (:OLD.empno, :OLD.ename, SYSDATE);
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_AUDIT_DELETE compiled
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">11</span>
+            <span class="q-text">Write a statement-level trigger to display message when any insert occurs on EMP table.</span>
+            <span class="schema-note">(Statement-Level Trigger)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_stmt_ins
+AFTER INSERT ON emp
+
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Statement-level: Insertion completed.');
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_STMT_INS compiled
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">12</span>
+            <span class="q-text">Write a statement-level trigger to log update operations on EMP table.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_log_upd
+AFTER UPDATE ON emp
+BEGIN
+  INSERT INTO activity_log (action_name, action_time)
+  VALUES ('UPDATE ON EMP', SYSDATE);
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_LOG_UPD compiled
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">13</span>
+            <span class="q-text">Write a trigger that fires once for DELETE statement regardless of number of rows.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_del_once
+BEFORE DELETE ON emp
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Firing once before the mass deletion.');
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_DEL_ONCE compiled
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">14</span>
+            <span class="q-text">Write a BEFORE trigger to validate salary before inserting.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_val_sal
+BEFORE INSERT ON emp
+FOR EACH ROW
+BEGIN
+  IF :NEW.sal < 800 THEN
+    RAISE_APPLICATION_ERROR(-20005, 'Salary cannot be less than the minimum wage (800).');
+  END IF;
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_VAL_SAL compiled
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">15</span>
+            <span class="q-text">Write an AFTER trigger to log inserted employee records.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_log_new_emp
+AFTER INSERT ON emp
+FOR EACH ROW
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Logged: ' || :NEW.ename || ' added on ' || SYSDATE);
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_LOG_NEW_EMP compiled
+</div>
+            </details>
+        </div>
+
+
+
+        <div class="question-card">
+            <span class="q-number">17</span>
+            <span class="q-text">Write a trigger that fires only when salary > 5000.</span>
+            <span class="schema-note">(Conditional Trigger)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_high_sal_alert
+AFTER UPDATE OF sal ON emp
+FOR EACH ROW
+WHEN (NEW.sal > 5000)
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('High salary threshold crossed for: ' || :NEW.ename);
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_HIGH_SAL_ALERT compiled
+</div>
+            </details>
+        </div>
+
+    
+        <div class="question-card">
+            <span class="q-number">19</span>
+            <span class="q-text">Write a trigger to prevent update on weekends.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_no_weekends
+BEFORE UPDATE ON emp
+BEGIN
+  IF TO_CHAR(SYSDATE, 'DY') IN ('SAT', 'SUN') THEN
+    RAISE_APPLICATION_ERROR(-20008, 'Updates are disabled on weekends.');
+  END IF;
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_NO_WEEKENDS compiled
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">20</span>
+            <span class="q-text">Write a trigger to maintain audit table for INSERT, UPDATE, DELETE.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_full_audit
+AFTER INSERT OR UPDATE OR DELETE ON emp
+FOR EACH ROW
+DECLARE
+  v_op VARCHAR2(10);
+BEGIN
+  IF INSERTING THEN v_op := 'INSERT';
+  ELSIF UPDATING THEN v_op := 'UPDATE';
+  ELSIF DELETING THEN v_op := 'DELETE';
+  END IF;
+  
+  INSERT INTO emp_audit_full (op_type, op_time, user_id)
+  VALUES (v_op, SYSDATE, USER);
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_FULL_AUDIT compiled
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">21</span>
+            <span class="q-text">Write a trigger to generate automatic employee ID.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+
+CREATE OR REPLACE TRIGGER trg_auto_id
+BEFORE INSERT ON emp
+FOR EACH ROW
+BEGIN
+  IF :NEW.empno IS NULL THEN
+    :NEW.empno := emp_seq.NEXTVAL;
+  END IF;
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_AUTO_ID compiled
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">22</span>
+            <span class="q-text">Write a trigger to enforce referential integrity manually.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+CREATE OR REPLACE TRIGGER trg_manual_ri
+BEFORE INSERT OR UPDATE OF deptno ON emp
+FOR EACH ROW
+DECLARE
+  v_count NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_count FROM dept WHERE deptno = :NEW.deptno;
+  IF v_count = 0 THEN
+    RAISE_APPLICATION_ERROR(-20009, 'Department ID does not exist in DEPT table.');
+  END IF;
+END;
+/
+                </div>
+                <div class="user-output-area">Trigger TRG_MANUAL_RI compiled
+</div>
+            </details>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="copyright">
+            <p>Copyright 2024 All rights reserved | This is template is made by Mohit Rai</p>
+        </div>
+    </footer>
+
+    <script>
+        function myfunction(){
+            confirm("You have subscribed us");
+        } 
+    </script>
+</body>
+</html>

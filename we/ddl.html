@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDL Table Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="navigation">
+            <ul>
+                <li> <a href="index.html">HOME</a></li> 
+                  <li><a  href="table.html">INDEX</a></li>
+                <li><a class="active" href="ddl.html">DDL</a></li>
+                
+            </ul>
+        </div>
+    </nav>
+
+    <div id="table-section">
+        <h2 style="text-align: center; margin-bottom: 40px; color: rgb(250, 250, 252); margin-top:20px">DDL COMMANDS</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Topic</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td><a href="ddl/1.html">Create a table STUDENT with SID, SNAME, AGE, COURSE</a></td></tr>
+                <tr><td>2</td><td><a href="ddl/2.html">Create a table EMPLOYEE with EID, ENAME, SALARY, DEPTNO</a></td></tr>
+                <tr><td>3</td><td><a href="ddl/3.html">Create a table DEPARTMENT with DEPTNO, DNAME, LOCATION</a></td></tr>
+                <tr><td>4</td><td><a href="ddl/4.html">Create a table BOOK with BOOK_ID, TITLE, AUTHOR, PRICE</a></td></tr>
+                <tr><td>5</td><td><a href="ddl/5.html">Create a table COURSE with CID, CNAME, DURATION</a></td></tr>
+                <tr><td>6</td><td><a href="ddl/6.html">Create a table PROJECT with PID, PNAME, START_DATE, END_DATE</a></td></tr>
+                <tr><td>7</td><td><a href="ddl/7.html">Create a table CUSTOMER with CID, CNAME, CITY, PHONE</a></td></tr>
+                <tr><td>8</td><td><a href="ddl/8.html">Create a table SALES with SALE_ID, PRODUCT_NAME, QUANTITY, PRICE</a></td></tr>
+                <tr><td>9</td><td><a href="ddl/9.html">Create a table EMP_COPY from EMP (structure only)</a></td></tr>
+                <tr><td>10</td><td><a href="ddl/10.html">Create a table EMP_BACKUP from EMP including data</a></td></tr>
+                <tr><td>11</td><td><a href="ddl/11.html">Add column EMAIL to STUDENT</a></td></tr>
+                <tr><td>12</td><td><a href="ddl/12.html">Add column PHONE to EMPLOYEE</a></td></tr>
+                <tr><td>13</td><td><a href="ddl/13.html">Modify SNAME in STUDENT to VARCHAR2(50)</a></td></tr>
+                <tr><td>14</td><td><a href="ddl/14.html">Modify SALARY in EMPLOYEE to NUMBER(10,2)</a></td></tr>
+                <tr><td>15</td><td><a href="ddl/15.html">Add CITY and PINCODE to CUSTOMER</a></td></tr>
+                <tr><td>16</td><td><a href="ddl/16.html">Rename SNAME to STUDENT_NAME in STUDENT</a></td></tr>
+                <tr><td>17</td><td><a href="ddl/17.html">Drop column AGE from STUDENT</a></td></tr>
+                <tr><td>18</td><td><a href="ddl/18.html">Set SALARY in EMPLOYEE to NOT NULL</a></td></tr>
+                <tr><td>19</td><td><a href="ddl/19.html">Increase TITLE size in BOOK to VARCHAR2(100)</a></td></tr>
+                <tr><td>20</td><td><a href="ddl/20.html">Add MANAGER_ID to EMPLOYEE</a></td></tr>
+                <tr><td>21</td><td><a href="ddl/21.html">Drop table STUDENT</a></td></tr>
+                <tr><td>22</td><td><a href="ddl/22.html">Drop table CUSTOMER</a></td></tr>
+                <tr><td>23</td><td><a href="ddl/23.html">Drop table PROJECT permanently</a></td></tr>
+                <tr><td>24</td><td><a href="ddl/24.html">Remove table SALES</a></td></tr>
+                <tr><td>25</td><td><a href="ddl/25.html">Drop table COURSE</a></td></tr>
+                <tr><td>26</td><td><a href="ddl/26.html">Rename STUDENT to STUDENTS</a></td></tr>
+                <tr><td>27</td><td><a href="ddl/27.html">Rename EMPLOYEE to EMP_MASTER</a></td></tr>
+                <tr><td>28</td><td><a href="ddl/28.html">Rename CUSTOMER to CLIENT</a></td></tr>
+                <tr><td>29</td><td><a href="ddl/29.html">Rename BOOK to BOOK_DETAILS</a></td></tr>
+                <tr><td>30</td><td><a href="ddl/30.html">Rename PROJECT to PROJECT_INFO</a></td></tr>
+                <tr><td>31</td><td><a href="ddl/31.html">Remove all records from STUDENT</a></td></tr>
+                <tr><td>32</td><td><a href="ddl/32.html">Delete all rows from EMPLOYEE using TRUNCATE</a></td></tr>
+                <tr><td>33</td><td><a href="ddl/33.html">Empty CUSTOMER table quickly</a></td></tr>
+                <tr><td>34</td><td><a href="ddl/34.html">Remove all data from SALES but keep structure</a></td></tr>
+                <tr><td>35</td><td><a href="ddl/35.html">Clear PROJECT table</a></td></tr>
+                <tr><td>36</td><td><a href="ddl/36.html">Create table TRAINING with TID, TNAME, DURATION</a></td></tr>
+                <tr><td>37</td><td><a href="ddl/37.html">Add TRAINER_NAME to TRAINING</a></td></tr>
+                <tr><td>38</td><td><a href="ddl/38.html">Modify TNAME size to VARCHAR2(60)</a></td></tr>
+                <tr><td>39</td><td><a href="ddl/39.html">Rename TRAINING to TRAINING_PROGRAM</a></td></tr>
+                <tr><td>40</td><td><a href="ddl/40.html">Truncate TRAINING_PROGRAM</a></td></tr>
+                <tr><td>41</td><td><a href="ddl/41.html">Drop TRAINING_PROGRAM</a></td></tr>
+                <tr><td>42</td><td><a href="ddl/42.html">Create EMP_PROJECT and modify ROLE/STATUS</a></td></tr>
+                <tr><td>43</td><td><a href="ddl/43.html">Create PRODUCT and rename/change PRICE type</a></td></tr>
+                <tr><td>44</td><td><a href="ddl/44.html">Create ORDERS and modify status/amount</a></td></tr>
+                <tr><td>45</td><td><a href="ddl/45.html">Create EMP_TEMP, rename, truncate and drop</a></td></tr>
+                <tr><td>46</td><td><a href="ddl/46.html">Create STUDENT_RECORD and modify GRADE/MARKS</a></td></tr>
+                <tr><td>47</td><td><a href="ddl/47.html">Create EMP_ARCHIVE and rename to EMP_HISTORY</a></td></tr>
+                <tr><td>48</td><td><a href="ddl/48.html">Create DEPT_BACKUP and update location</a></td></tr>
+                <tr><td>49</td><td><a href="ddl/49.html">Create SALES_DATA and rename to REGIONAL_SALES_DATA</a></td></tr>
+                <tr><td>50</td><td><a href="ddl/50.html">Create LOG_TABLE and rename to SYSTEM_LOG</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <div class="footer-col">
+            <h3>Top Products</h3>
+            <li>Manage Reputation</li>
+            <li>Power Tools</li>
+            <li>Managed Website</li>
+            <li>Marketing service</li>
+        </div>
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <li>Jobs</li>
+            <li>Brand Assets</li>
+            <li>Investor Relation</li>
+            <li>Terms of service</li>
+        </div>
+        <div class="footer-col">
+            <h3>Features</h3>
+            <li>Manage Reputation</li>
+            <li>Power Tools</li>
+            <li>Managed Website</li>
+            <li>Marketing service</li>
+        </div>
+        <div class="footer-col">
+            <h3>Resources</h3>
+            <li>Guides</li>
+            <li>Research</li>
+            <li>Experts</li>
+            <li>Marketing service</li>
+        </div>
+        <div class="footer-col">
+            <h3>News Letter</h3>
+            <p>You can trust us. we only send promo offers,</p>
+            <div class="subscribe">
+                <input type="email" placeholder="your Email address">
+                <a href="#" class="yellow" id="subscribe" onclick="myfunction()">SUBSCRIBE</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright 2024 All rights reserved | This is template is made by Mohit Rai</p>
+        </div>
+    </footer>
+
+    <script>
+        function myfunction(){
+            var a = confirm("You have subscribed us");
+        } 
+    </script>
+</body>
+</html>

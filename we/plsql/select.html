@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL/SQL Data Retrieval Practice</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        #table-section {
+            padding: 120px 8vw 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .category-header {
+            background-color: rgb(96, 105, 225);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 40px 0 15px;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .question-card {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid rgb(96, 105, 225);
+        }
+
+        .q-number {
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .q-text {
+            color: #1f2937;
+            font-weight: 500;
+            font-size: 1.15rem;
+        }
+
+        details { margin-top: 20px; border-radius: 6px; overflow: hidden; }
+
+        summary {
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: #f8fafc;
+            color: rgb(96, 105, 225);
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+        }
+
+        .answer-content {
+            padding: 20px;
+            background: #1e293b;
+            color: #f8fafc;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+        }
+
+        .output-label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #0ea5e9;
+            font-size: 0.9rem;
+        }
+
+        .output-section {
+            background: #f0f9ff;
+            border: 2px dashed #0ea5e9;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="navigation">
+            <ul>
+                <li> <a href="index.html">HOME</a></li> 
+                <li><a href="../table.html">INDEX</a></li>
+                <li><a class="active" href="../plsql/plsqloutput.html">PL/SQL</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="table-section">
+        <h2 style="text-align: center; color: #1f2937; margin-bottom: 30px;">PL/SQL DATA HANDLING</h2>
+
+
+
+        <div class="question-card">
+            <span class="q-number">1</span>
+            <span class="q-text">Fetch employee name from EMP table for empno = 7369.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  v_ename emp.ename%TYPE;
+BEGIN
+  SELECT ename INTO v_ename FROM emp WHERE empno = 7369;
+  DBMS_OUTPUT.PUT_LINE('Employee Name: ' || v_ename);
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">Employee Name: SMITH</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">2</span>
+            <span class="q-text">Retrieve salary of an employee and print it.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  v_sal NUMBER;
+BEGIN
+  SELECT sal INTO v_sal FROM emp WHERE empno = 7788;
+  DBMS_OUTPUT.PUT_LINE('Salary: ' || v_sal);
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">Salary: 3000</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">3</span>
+            <span class="q-text">Fetch employee name and job using a single SELECT statement.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  v_ename VARCHAR2(20);
+  v_job VARCHAR2(20);
+BEGIN
+  SELECT ename, job INTO v_ename, v_job FROM emp WHERE empno = 7902;
+  DBMS_OUTPUT.PUT_LINE('Name: ' || v_ename || ' | Job: ' || v_job);
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">Name: FORD | Job: ANALYST</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">4</span>
+            <span class="q-text">Count total number of employees (Aggregate + SELECT).</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  v_total NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_total FROM emp;
+  DBMS_OUTPUT.PUT_LINE('Total Employees: ' || v_total);
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">Total Employees: 14</div>
+            </details>
+        </div>
+
+   
+
+        <div class="question-card">
+            <span class="q-number">7</span>
+            <span class="q-text">Declare a variable using %TYPE based on EMP.SAL and display salary.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  v_sal emp.sal%TYPE;
+BEGIN
+  SELECT sal INTO v_sal FROM emp WHERE empno = 7499;
+  DBMS_OUTPUT.PUT_LINE('Salary via %TYPE: ' || v_sal);
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">Salary via %TYPE: 1600</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">10</span>
+            <span class="q-text">Calculate annual salary using %TYPE variable.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  v_sal emp.sal%TYPE;
+  v_annual NUMBER;
+BEGIN
+  SELECT sal INTO v_sal FROM emp WHERE ename = 'KING';
+  v_annual := v_sal * 12;
+  DBMS_OUTPUT.PUT_LINE('Annual Salary: ' || v_annual);
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">Annual Salary: 60000</div>
+            </details>
+        </div>
+
+
+
+        <div class="question-card">
+            <span class="q-number">14</span>
+            <span class="q-text">Fetch complete employee record using %ROWTYPE and display fields.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  v_emp_rec emp%ROWTYPE;
+BEGIN
+  SELECT * INTO v_emp_rec FROM emp WHERE empno = 7788;
+  DBMS_OUTPUT.PUT_LINE('Name: ' || v_emp_rec.ename);
+  DBMS_OUTPUT.PUT_LINE('Salary: ' || v_emp_rec.sal);
+  DBMS_OUTPUT.PUT_LINE('DeptNo: ' || v_emp_rec.deptno);
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">Name: SCOTT&#10;Salary: 3000&#10;DeptNo: 20</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">17</span>
+            <span class="q-text">Insert a record using %ROWTYPE.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  v_emp_rec emp%ROWTYPE;
+BEGIN
+  v_emp_rec.empno := 9001;
+  v_emp_rec.ename := 'MOHIT';
+  v_emp_rec.job   := 'DEV';
+  v_emp_rec.deptno := 10;
+  
+  INSERT INTO emp VALUES v_emp_rec;
+  COMMIT;
+  DBMS_OUTPUT.PUT_LINE('Record Inserted Successfully');
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">Record Inserted Successfully</div>
+            </details>
+        </div>
+
+    </div>
+</body>
+</html>

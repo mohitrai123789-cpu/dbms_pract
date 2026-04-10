@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL/SQL Loops Mastery</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        #table-section {
+            padding: 120px 8vw 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .category-title {
+            color: rgb(96, 105, 225);
+            font-size: 1.8rem;
+            margin: 40px 0 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .question-card {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .q-number {
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .q-text {
+            color: #1f2937;
+            font-weight: 500;
+            font-size: 1.15rem;
+            display: inline;
+        }
+
+        details {
+            margin-top: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            font-weight: 600;
+        }
+
+        .answer-content {
+            padding: 20px;
+            background: #1e293b;
+            color: #f8fafc;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .output-label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #0ea5e9;
+            font-size: 0.9rem;
+        }
+
+        .output-section {
+            background: #f0f9ff;
+            border: 2px dashed #0ea5e9;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #1e293b;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+       <nav>
+        <div class="navigation">
+            <ul>
+                <li> <a href="index.html">HOME</a></li> 
+                <li><a href="../table.html">INDEX</a></li>
+                <li><a class="active" href="../plsql/plsqloutput.html">PL/SQL</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="table-section">
+        <h2 style="text-align: center; color: #1f2937;">PL/SQL ITERATIVE CONTROL</h2>
+
+      
+
+        <div class="question-card">
+            <span class="q-number">1</span>
+            <span class="q-text">Print numbers from 1 to 5.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+    i NUMBER := 1;
+BEGIN
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(i);
+        i := i + 1;
+        EXIT WHEN i > 5;
+    END LOOP;
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">1&#10;2&#10;3&#10;4&#10;5</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">2</span>
+            <span class="q-text">Display numbers from 10 to 1 in reverse order.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+    i NUMBER := 10;
+BEGIN
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(i);
+        i := i - 1;
+        EXIT WHEN i < 1;
+    END LOOP;
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">10&#10;9&#10;8&#10;7&#10;6&#10;5&#10;4&#10;3&#10;2&#10;1</div>
+            </details>
+        </div>
+
+
+        <div class="question-card">
+            <span class="q-number">3</span>
+            <span class="q-text">Calculate factorial of a number.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+    num NUMBER := 5;
+    fact NUMBER := 1;
+    temp NUMBER;
+BEGIN
+    temp := num;
+    WHILE temp > 0 LOOP
+        fact := fact * temp;
+        temp := temp - 1;
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('Factorial of ' || num || ' is ' || fact);
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">Factorial of 5 is 120</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">4</span>
+            <span class="q-text">Check whether a number is palindrome.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+    num NUMBER := 121;
+    rev NUMBER := 0;
+    temp NUMBER;
+BEGIN
+    temp := num;
+    WHILE temp > 0 LOOP
+        rev := (rev * 10) + MOD(temp, 10);
+        temp := TRUNC(temp / 10);
+    END LOOP;
+    IF num = rev THEN
+        DBMS_OUTPUT.PUT_LINE(num || ' is Palindrome');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(num || ' is not Palindrome');
+    END IF;
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">121 is Palindrome</div>
+            </details>
+        </div>
+
+   
+
+        <div class="question-card">
+            <span class="q-number">5</span>
+            <span class="q-text">Print numbers from 1 to 10 using FOR Loop.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+BEGIN
+    FOR i IN 1..10 LOOP
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;10</div>
+            </details>
+
+<div class="question-card">
+            <span class="q-number">6</span>
+            <span class="q-text">Print numbers in reverse order (10 to 1).</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+BEGIN
+    FOR i IN REVERSE 1..10 LOOP
+        DBMS_OUTPUT.PUT_LINE(i);
+    END LOOP;
+END;</div>
+                <span class="output-label">Query Output:</span>
+                <div class="output-section">10&#10;9&#10;8&#10;7&#10;6&#10;5&#10;4&#10;3&#10;2&#10;1</div>
+            </details>
+        </div>
+
+    </div>
+    <div class="question-card">
+            <span class="q-number">7</span>
+            <span class="q-text">Exit loop when a number becomes greater than 50.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  n NUMBER := 10;
+BEGIN
+  LOOP
+    DBMS_OUTPUT.PUT_LINE('Current Number: ' || n);
+    n := n + 15;
+    EXIT WHEN n > 50;
+  END LOOP;
+END;</div>
+                <div class="output-box">
+                    <span class="output-label">DBMS Output:</span>
+                    Current Number: 10<br>Current Number: 25<br>Current Number: 40
+                </div>
+            </details>
+        </div>
+
+  
+
+        <div class="question-card">
+            <span class="q-number">8</span>
+            <span class="q-text">Print numbers from 1 to 10.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  i NUMBER := 1;
+BEGIN
+  WHILE i <= 10 LOOP
+    DBMS_OUTPUT.PUT_LINE(i);
+    i := i + 1;
+  END LOOP;
+END;</div>
+                <div class="output-box">
+                    <span class="output-label">DBMS Output:</span>
+                    1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">9</span>
+            <span class="q-text">Calculate factorial of a number.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  num NUMBER := 5;
+  fact NUMBER := 1;
+BEGIN
+  WHILE num > 0 LOOP
+    fact := fact * num;
+    num := num - 1;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('Factorial: ' || fact);
+END;</div>
+                <div class="output-box">
+                    <span class="output-label">DBMS Output:</span>
+                    Factorial: 120
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">10</span>
+            <span class="q-text">Display sum of digits of a number.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  num NUMBER := 1234;
+  v_sum NUMBER := 0;
+BEGIN
+  WHILE num > 0 LOOP
+    v_sum := v_sum + MOD(num, 10);
+    num := TRUNC(num / 10);
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('Sum of digits: ' || v_sum);
+END;</div>
+                <div class="output-box">
+                    <span class="output-label">DBMS Output:</span>
+                    Sum of digits: 10
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">11</span>
+            <span class="q-text">Reverse a number.</span>
+            <details>
+                <summary>Show Solution</summary>
+                <div class="answer-content">
+DECLARE
+  num NUMBER := 567;
+  rev NUMBER := 0;
+BEGIN
+  WHILE num > 0 LOOP
+    rev := (rev * 10) + MOD(num, 10);
+    num := TRUNC(num / 10);
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('Reversed Number: ' || rev);
+END;</div>
+                <div class="output-box">
+                    <span class="output-label">DBMS Output:</span>
+                    Reversed Number: 765
+                </div>
+            </details>
+        </div>
+
+        </div>
+
+       
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL/SQL Fundamentals Practice</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Light theme systematic CSS matching dml.html table style */
+        #table-section {
+            padding: 120px 8vw 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .q-number {
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-right: 15px;
+        }
+
+        .q-text {
+            color: #1f2937;
+            font-weight: 500;
+            font-size: 1.15rem;
+            display: inline;
+        }
+
+        .schema-note {
+            display: block;
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin: 8px 0 0 50px;
+            font-style: italic;
+        }
+
+        details {
+            margin-top: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        summary:hover {
+            background-color: rgb(76, 85, 205);
+        }
+
+        .answer-content {
+            padding: 20px;
+            background: #f8fafc;
+            color: #1e293b;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px; /* Space for output notes/text file */
+        }
+
+        .output-section {
+            background: #f0f9ff;
+            border: 2px dashed #0ea5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 100px;
+        }
+
+        .output-section::placeholder {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .q-text {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="navigation">
+            <ul>
+                <li> <a href="index.html">HOME</a></li> 
+                <li><a href="../table.html">INDEX</a></li>
+                <li><a class="active" href="../plsql/plsqloutput.html">PL/SQL</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="table-section">
+        <h2 style="text-align: center; margin-bottom: 40px; color: rgb(250, 250, 252); margin-top:20px">PL/SQL FUNDAMENTALS</h2>
+
+        <div class="question-card">
+            <span class="q-number">1</span>
+            <span class="q-text">Write a PL/SQL block to print your name and city in two separate lines.</span>
+            <span class="schema-note">(Output Statement)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+BEGIN
+    dbms_output.PUT_LINE('name: mohit rai');
+    dbms_output.PUT_LINE('city: chandigarh');
+    end;
+                </div>
+                <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+name: mohit rai<br>city: chandigarh
+
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">2</span>
+            <span class="q-text">Write a PL/SQL block to display numbers from 1 to 5 using DBMS_OUTPUT.PUT_LINE.</span>
+            <span class="schema-note">(Output Statement)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+BEGIN
+    dbms_output.PUT_LINE('1');
+      dbms_output.PUT_LINE('2');
+        dbms_output.PUT_LINE('3');
+          dbms_output.PUT_LINE('4');
+            dbms_output.PUT_LINE('5');
+             <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                    1<br>            
+                     2<br>
+                    3<br>
+                4<br>
+            5<br>           </div>
+            end;
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">3</span>
+            <span class="q-text">Write a PL/SQL block to print the current system date.</span>
+            <span class="schema-note">(Output Statement)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+a date;
+BEGIN
+    a := sysdate;
+    dbms_output.PUT_LINE('current date:'||a);
+    end;
+       <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                        
+current date:09-APR-26        </div>
+                </div>
+                               
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">4</span>
+            <span class="q-text">Write a PL/SQL block to display employee name and salary (use variables).</span>
+            <span class="schema-note">(Output + Variables)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+declare
+name VARCHAR(20);
+sal NUMBER;
+BEGIN
+    name := 'mohit';
+    sal := 20000;
+    DBMS_OUTPUT.PUT_LINE('name: '||name);
+        DBMS_OUTPUT.PUT_LINE('sal: '||sal);
+        end;
+ <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                     name: mohit<br>
+sal: 20000           
+                                </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">5</span>
+            <span class="q-text">Write a PL/SQL block to declare a variable and assign your age, then display it.</span>
+            <span class="schema-note">(Variables)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+declare
+age NUMBER;
+BEGIN
+    age := 20;
+        DBMS_OUTPUT.PUT_LINE('age: '||age);
+         end;
+         <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                age := 20;..                
+                                </div>
+       
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">6</span>
+            <span class="q-text">Write a PL/SQL block to declare two variables and print their sum.</span>
+            <span class="schema-note">(Variables)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+declare
+a NUMBER;
+s NUMBER;
+sum1 NUMBER;
+BEGIN
+    a := 1;
+    s := 20;
+    sum1 := a+s;
+    DBMS_OUTPUT.PUT_LINE('sum'||sum1);
+        end;
+         <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                   sum 21;             
+                                </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">7</span>
+            <span class="q-text">Write a PL/SQL block to store employee name and salary in variables and display them.</span>
+            <span class="schema-note">(Variables)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+declare
+a VARCHAR(20);
+s NUMBER;
+BEGIN
+    a := 'mohit';
+    s := 200000;
+    DBMS_OUTPUT.PUT_LINE('name: '||a);
+       DBMS_OUTPUT.PUT_LINE('salary: '||s);
+        end;
+ <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                  name: mohit<br>
+                  salary: 20000              
+                                </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">8</span>
+            <span class="q-text">Write a PL/SQL block to swap two numbers using variables.</span>
+            <span class="schema-note">(Variables)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+declare
+a number;
+s NUMBER;
+t number;
+BEGIN
+    a := 10;
+    s := 20;
+     t := a;
+    a := s;
+    s := t;
+    DBMS_OUTPUT.PUT_LINE('a: '||a);
+       DBMS_OUTPUT.PUT_LINE('s: '||s);
+        end;
+ <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+               a := 20;
+               s := 10;                 
+                                </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">9</span>
+            <span class="q-text">Write a PL/SQL block to calculate area of a rectangle using variables.</span>
+            <span class="schema-note">(Variables)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+declare
+a number;
+s NUMBER;
+BEGIN
+    a := 2;
+    s :=3;
+    DBMS_OUTPUT.PUT_LINE('area of rectangle '||(a*s));
+       
+        end;   <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                area of rectangle 6;                
+                                </div>   </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">10</span>
+            <span class="q-text">Write a PL/SQL block to declare a constant value for PI and calculate area of a circle.</span>
+            <span class="schema-note">(Constants)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    pi CONSTANT NUMBER := 3.14159;
+    radius NUMBER := 5;
+    area NUMBER;
+BEGIN
+    area := pi * radius * radius;
+    DBMS_OUTPUT.PUT_LINE('Area of Circle: ' || area);
+END;
+          <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+             area of circle: 78.53975                   
+                                </div>  </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">11</span>
+            <span class="q-text">Write a PL/SQL block to declare a constant tax rate and calculate total salary after tax.</span>
+            <span class="schema-note">(Constants)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+     tax CONSTANT NUMBER := 0.4;
+  sal NUMBER := 20000;
+  final_sal NUMBER;
+  tax_amount NUMBER;
+BEGIN
+    tax_amount := sal * tax;
+    final_sal := sal - tax_amount;
+    DBMS_OUTPUT.PUT_LINE('final salary: ' || final_sal);
+END;
+ <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                
+final salary: 12000                
+                                </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">12</span>
+            <span class="q-text">Write a PL/SQL block where constant value cannot be changed.</span>
+            <span class="schema-note">(Constants)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    pi CONSTANT NUMBER := 3.14;
+BEGIN
+    pi := 3.14159;
+    DBMS_OUTPUT.PUT_LINE('Value of PI: ' || pi);
+END <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                     https://docs.oracle.com/error-help/db/ora-06550/
+Error at Line: 4 Column: 5           
+                                </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">13</span>
+            <span class="q-text">Write a PL/SQL block to calculate simple interest using constant rate of interest.</span>
+            <span class="schema-note">(Constants)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    rate CONSTANT NUMBER := 5;
+    p NUMBER := 10000;  
+    t NUMBER := 2;     
+    si NUMBER;
+BEGIN
+    si := (p * rate * t) / 100;
+    DBMS_OUTPUT.PUT_LINE('Simple Interest: ' || si);
+END; <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+             Simple Interest: 1000                   
+                                </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">14</span>
+            <span class="q-text">Write a PL/SQL block using different datatypes: NUMBER, VARCHAR2, DATE.</span>
+            <span class="schema-note">(Datatypes)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+a VARCHAR(20) := 'mohit';
+s number := 20;
+d date := sysdate;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('name: ' ||a|| 'age: ' ||s|| 'date: '||to_char(d,'dd-mon-yyyy'));
+    end;
+             <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                 
+name: mohitage: 20date: 09-apr-2026               
+                                </div>    </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">15</span>
+            <span class="q-text">Write a PL/SQL block to declare a variable using %TYPE from EMP table salary column.</span>
+            <span class="schema-note">(Datatypes)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+salary scott.emp.sal%type;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(salary);
+    end;
+ <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+             
+
+PL/SQL procedure successfully completed.                   
+                                </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">16</span>
+            <span class="q-text">Write a PL/SQL block to declare a record using %ROWTYPE and display employee details.</span>
+            <span class="schema-note">(Datatypes)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+epm_d scott.emp%rowtype;
+BEGIN
+    select * into epm_d from scott.emp where ename='KING';
+    DBMS_OUTPUT.PUT_LINE(epm_d.ename);
+      DBMS_OUTPUT.PUT_LINE(epm_d.sal);
+    end;
+             <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                              KING
+5000  
+                                </div>    </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">17</span>
+            <span class="q-text">Write a PL/SQL block to store and display current date using DATE datatype.</span>
+            <span class="schema-note">(Datatypes)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    current_date DATE;
+BEGIN
+    current_date := SYSDATE;
+
+    DBMS_OUTPUT.PUT_LINE('Current Date: ' || TO_CHAR(current_date, 'DD-MON-YYYY'));
+END;
+           <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                        Current Date: 09-APR-2026        
+                                </div>      </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">18</span>
+            <span class="q-text">Write a PL/SQL block to convert number to string and display it.</span>
+            <span class="schema-note">(Datatypes + Conversion)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    num NUMBER := 12345;
+    str VARCHAR2(20);
+BEGIN
+    str := TO_CHAR(num);
+
+    DBMS_OUTPUT.PUT_LINE('Number as String: ' || str);
+END; <div class="output-section" contenteditable="true" placeholder="Paste your DBMS output here... Expected: Name: Rahul&#10;City: Delhi"><br>
+                      Number as String: 12345          
+                                </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- <div class="question-card">
+            <span class="q-number">19</span>
+            <span class="q-text">Write a PL/SQL block using variables, constants, and output statement together.</span>
+            <span class="schema-note">(Combined Concepts)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  c_org_name CONSTANT VARCHAR2(20) := 'Oracle Corp';
+  v_user_name VARCHAR2(20) := 'SCOTT';
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Welcome ' || v_user_name || ' to ' || c_org_name);
+END;
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">20</span>
+            <span class="q-text">Write a PL/SQL block to display employee details using %ROWTYPE, constants, and comments.</span>
+            <span class="schema-note">(Combined Concepts)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  -- Declare constant for formatting
+  c_label CONSTANT VARCHAR2(10) := 'EMP INFO: ';
+  v_rec   EMP%ROWTYPE;
+BEGIN
+  /* Fetch data for a specific employee */
+  SELECT * INTO v_rec FROM EMP WHERE EMPNO = 7839;
+  
+  -- Print details
+  DBMS_OUTPUT.PUT_LINE(c_label || v_rec.ENAME || ' works as ' || v_rec.JOB);
+END;
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">21</span>
+            <span class="q-text">Write a PL/SQL block to calculate bonus (10% of salary) and display result using proper comments.</span>
+            <span class="schema-note">(Variables + Output + Comments)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  v_sal   NUMBER(10,2) := 3000; -- Original Salary
+  v_bonus NUMBER(10,2);         -- Variable to store calculated bonus
+BEGIN
+  -- Calculate 10% bonus
+  v_bonus := v_sal * 0.10;
+  
+  /* Output the final result 
+     to the console */
+  DBMS_OUTPUT.PUT_LINE('Bonus Amount: ' || v_bonus);
+END;
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">22</span>
+            <span class="q-text">Write a PL/SQL block that uses all concepts: variable, constant, datatype, and output.</span>
+            <span class="schema-note">(Full Practice)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  -- Constant declaration
+  c_company   CONSTANT VARCHAR2(30) := 'Tech Solutions';
+  
+  -- Variable using %TYPE datatype
+  v_emp_name  EMP.ENAME%TYPE;
+  
+  -- Standard variable
+  v_project_count NUMBER := 5;
+BEGIN
+  -- Data Retrieval
+  SELECT ENAME INTO v_emp_name FROM EMP WHERE EMPNO = 7839;
+  
+  -- Output combined results
+  DBMS_OUTPUT.PUT_LINE('Company: ' || c_company);
+  DBMS_OUTPUT.PUT_LINE('Employee: ' || v_emp_name);
+  DBMS_OUTPUT.PUT_LINE('Assigned Projects: ' || v_project_count);
+END;
+                </div>
+            </details>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-col">
+            <h3>Top Products</h3>
+            <li>Manage Reputation</li>
+            <li>Power Tools</li>
+            <li>Managed Website</li>
+            <li>Marketing service</li>
+        </div>
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <li>Jobs</li>
+            <li>Brand Assets</li>
+            <li>Investor Relation</li>
+            <li>Terms of service</li>
+        </div>
+        <div class="footer-col">
+            <h3>Features</h3>
+            <li>Manage Reputation</li>
+            <li>Power Tools</li>
+            <li>Managed Website</li>
+            <li>Marketing service</li>
+        </div>
+        <div class="footer-col">
+            <h3>Resources</h3>
+            <li>Guides</li>
+            <li>Research</li>
+            <li>Experts</li>
+            <li>Marketing service</li>
+        </div>
+        <div class="footer-col">
+            <h3>News Letter</h3>
+            <p>You can trust us. we only send promo offers,</p>
+            <div class="subscribe">
+                <input type="email" placeholder="your Email address">
+                <a href="#" class="yellow" id="subscribe" onclick="myfunction()">SUBSCRIBE</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright 2024 All rights reserved | This template is made by Mohit Rai</p>
+        </div>
+    </footer> -->
+
+    <script>
+        function myfunction(){
+            var a = confirm("You have subscribed us");
+        } 
+    </script>
+</body>
+</html>

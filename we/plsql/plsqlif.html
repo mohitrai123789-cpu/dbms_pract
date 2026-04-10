@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL/SQL Conditionals Practice</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Light theme systematic CSS matching dml.html table style */
+        #table-section {
+            padding: 120px 8vw 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .q-number {
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-right: 15px;
+        }
+
+        .q-text {
+            color: #1f2937;
+            font-weight: 500;
+            font-size: 1.15rem;
+            display: inline;
+        }
+
+        .schema-note {
+            display: block;
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin: 8px 0 0 50px;
+            font-style: italic;
+        }
+
+        details {
+            margin-top: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        summary:hover {
+            background-color: rgb(76, 85, 205);
+        }
+
+        .answer-content {
+            padding: 20px;
+            background: #f8fafc;
+            color: #1e293b;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .output-section {
+            background: #f0f9ff;
+            border: 2px dashed #0ea5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 50px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            .q-text {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="navigation">
+            <ul>
+                <li> <a href="index.html">HOME</a></li> 
+                <li><a href="../table.html">INDEX</a></li>
+                <li><a class="active" href="../plsql/plsqloutput.html">PL/SQL</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="table-section">
+        <h2 style="text-align: center; margin-bottom: 40px; color: #1f2937; margin-top:20px">PL/SQL CONDITIONAL STATEMENTS</h2>
+
+        <div class="question-card">
+            <span class="q-number">1</span>
+            <span class="q-text">Write a PL/SQL block to check if a number is positive.</span>
+            <span class="schema-note">(IF Statement)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    num NUMBER := 15;
+BEGIN
+    IF num > 0 THEN
+        DBMS_OUTPUT.PUT_LINE('The number is positive.');
+    END IF;
+END;
+                </div>
+                <div class="output-section" contenteditable="true">
+Expected Output:
+The number is positive.
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">2</span>
+            <span class="q-text">Write a PL/SQL block to check if an employee’s salary is greater than 3000.</span>
+            <span class="schema-note">(IF Statement)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    salary NUMBER := 4500;
+BEGIN
+    IF salary > 3000 THEN
+        DBMS_OUTPUT.PUT_LINE('Salary is greater than 3000.');
+    END IF;
+END;
+                </div>
+                <div class="output-section" contenteditable="true">
+Expected Output:
+Salary is greater than 3000.
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">3</span>
+            <span class="q-text">Write a PL/SQL block to check if a given number is even.</span>
+            <span class="schema-note">(IF Statement)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    n NUMBER := 12;
+BEGIN
+    IF MOD(n, 2) = 0 THEN
+        DBMS_OUTPUT.PUT_LINE(n || ' is even.');
+    END IF;
+END;
+                </div>
+                <div class="output-section" contenteditable="true">
+Expected Output:
+12 is even.
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">6</span>
+            <span class="q-text">Write a PL/SQL block to check whether a number is even or odd.</span>
+            <span class="schema-note">(IF-ELSE Statement)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    num NUMBER := 7;
+BEGIN
+    IF MOD(num, 2) = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('Number is Even');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Number is Odd');
+    END IF;
+END;
+                </div>
+                <div class="output-section" contenteditable="true">
+Expected Output:
+Number is Odd
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">11</span>
+            <span class="q-text">Write a PL/SQL block to assign grades based on marks.</span>
+            <span class="schema-note">(IF-ELSIF-ELSE)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    marks NUMBER := 75;
+BEGIN
+    IF marks >= 80 THEN
+        DBMS_OUTPUT.PUT_LINE('Grade: A');
+    ELSIF marks >= 60 THEN
+        DBMS_OUTPUT.PUT_LINE('Grade: B');
+    ELSIF marks >= 40 THEN
+        DBMS_OUTPUT.PUT_LINE('Grade: C');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Result: Fail');
+    END IF;
+END;
+                </div>
+                <div class="output-section" contenteditable="true">
+Expected Output:
+Grade: B
+                </div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">16</span>
+            <span class="q-text">Write a PL/SQL block using CASE to display day of week based on number (1–7).</span>
+            <span class="schema-note">(CASE Statement)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+    day_num NUMBER := 3;
+    day_name VARCHAR2(20);
+BEGIN
+    day_name := CASE day_num
+        WHEN 1 THEN 'Monday'
+        WHEN 2 THEN 'Tuesday'
+        WHEN 3 THEN 'Wednesday'
+        WHEN 4 THEN 'Thursday'
+        WHEN 5 THEN 'Friday'
+        WHEN 6 THEN 'Saturday'
+        WHEN 7 THEN 'Sunday'
+        ELSE 'Invalid Day'
+    END;
+    DBMS_OUTPUT.PUT_LINE('Day is: ' || day_name);
+END;
+                </div>
+                <div class="output-section" contenteditable="true">
+Expected Output:
+Day is: Wednesday
+                </div>
+            </details>
+        </div>
+
+        </div>
+
+    <script>
+        function myfunction(){
+            confirm("You have subscribed us");
+        } 
+    </script>
+</body>
+</html>

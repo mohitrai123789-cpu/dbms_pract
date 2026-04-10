@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL/SQL Cursors Practice</title>
+<link rel="stylesheet" href="../style.css">
+    <style>
+        /* Light theme systematic CSS matching plsqlif.html */
+        #table-section {
+            padding: 120px 8vw 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .q-number {
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-right: 15px;
+        }
+
+        .q-text {
+            color: #1f2937;
+            font-weight: 500;
+            font-size: 1.15rem;
+            display: inline;
+        }
+
+        .schema-note {
+            display: block;
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin: 8px 0 0 50px;
+            font-style: italic;
+        }
+
+        details {
+            margin-top: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        summary:hover {
+            background-color: rgb(76, 85, 205);
+        }
+
+        .answer-content {
+            padding: 20px;
+            background: #f8fafc;
+            color: #1e293b;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .user-output-area {
+            background: #f0f9ff;
+            border: 2px dashed #0ea5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 100px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #1e293b;
+        }
+
+        .user-output-area::before {
+            content: "PASTE YOUR OUTPUT HERE:";
+            display: block;
+            color: #0ea5e9;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .q-text {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="navigation">
+            <ul>
+                <li> <a href="index.html">HOME</a></li> 
+                <li><a href="table.html">INDEX</a></li>
+        <li><a class="active" href="../ddl.html">PL/SQL</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="table-section">
+        <h2 style="text-align: center; margin-bottom: 40px; color: rgb(250, 250, 252); margin-top:20px">PL/SQL CURSORS PRACTICE</h2>
+
+        <div class="question-card">
+            <span class="q-number">1</span>
+            <span class="q-text">Write a PL/SQL block to declare a cursor to fetch all employees from EMP table and display their names.</span>
+            <span class="schema-note">(Explicit Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_emp IS SELECT ename FROM emp;
+  v_ename emp.ename%TYPE;
+BEGIN
+  OPEN c_emp;
+  LOOP
+    FETCH c_emp INTO v_ename;
+    EXIT WHEN c_emp%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE('Employee Name: ' || v_ename);
+  END LOOP;
+  CLOSE c_emp;
+END;
+                </div>
+                <div class="user-output-area">Employee Name: BLAKE
+Employee Name: CLARK
+Employee Name: SMITH
+Employee Name: ALLEN
+Employee Name: WARD
+Employee Name: MARTIN
+Employee Name: TURNER
+Employee Name: ADAMS
+Employee Name: JAMES
+Employee Name: MILLER</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">2</span>
+            <span class="q-text">Write a PL/SQL block to fetch employee name and salary using cursor and display them.</span>
+            <span class="schema-note">(Explicit Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_emp_sal IS SELECT ename, sal FROM emp;
+  v_ename emp.ename%TYPE;
+  v_sal   emp.sal%TYPE;
+BEGIN
+  OPEN c_emp_sal;
+  LOOP
+    FETCH c_emp_sal INTO v_ename, v_sal;
+    EXIT WHEN c_emp_sal%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE('Name: ' || v_ename || ' | Salary: ' || v_sal);
+  END LOOP;
+  CLOSE c_emp_sal;
+END;
+                </div>
+                <div class="user-output-area">Name: BLAKE | Salary: 2036.67
+Name: CLARK | Salary: 1875
+Name: SMITH | Salary: 950
+Name: ALLEN | Salary: 2036.67
+Name: WARD | Salary: 2036.67
+Name: MARTIN | Salary: 2036.67
+Name: TURNER | Salary: 2036.67
+Name: ADAMS | Salary: 950
+Name: JAMES | Salary: 2036.67
+Name: MILLER | Salary: 1875
+
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">3</span>
+            <span class="q-text">Write a PL/SQL block to display employees whose salary is greater than 3000 using cursor.</span>
+            <span class="schema-note">(Explicit Cursor + Condition)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_high_sal IS SELECT ename, sal FROM emp WHERE sal > 3000;
+  v_ename emp.ename%TYPE;
+  v_sal   emp.sal%TYPE;
+BEGIN
+  OPEN c_high_sal;
+  LOOP
+    FETCH c_high_sal INTO v_ename, v_sal;
+    EXIT WHEN c_high_sal%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE(v_ename || ' earns ' || v_sal);
+  END LOOP;
+  CLOSE c_high_sal;
+END;
+                </div>
+                <div class="user-output-area">PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.011</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">4</span>
+            <span class="q-text">Write a PL/SQL block to count number of employees using cursor.</span>
+            <span class="schema-note">(Explicit Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_count IS SELECT * FROM emp;
+  v_rec c_count%ROWTYPE;
+  v_cnt NUMBER := 0;
+BEGIN
+  OPEN c_count;
+  LOOP
+    FETCH c_count INTO v_rec;
+    EXIT WHEN c_count%NOTFOUND;
+    v_cnt := v_cnt + 1;
+  END LOOP;
+  CLOSE c_count;
+  DBMS_OUTPUT.PUT_LINE('Total Employees: ' || v_cnt);
+END;
+                </div>
+                <div class="user-output-area">Total Employees: 10</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">5</span>
+            <span class="q-text">Write a PL/SQL block to calculate total salary of all employees using cursor.</span>
+            <span class="schema-note">(Explicit Cursor + Aggregate)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_sal IS SELECT sal FROM emp;
+  v_sal emp.sal%TYPE;
+  v_total NUMBER := 0;
+BEGIN
+  OPEN c_sal;
+  LOOP
+    FETCH c_sal INTO v_sal;
+    EXIT WHEN c_sal%NOTFOUND;
+    v_total := v_total + v_sal;
+  END LOOP;
+  CLOSE c_sal;
+  DBMS_OUTPUT.PUT_LINE('Total Salary: ' || v_total);
+END;
+                </div>
+                <div class="user-output-area">Total Salary: 17870.02</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">6</span>
+            <span class="q-text">Write a PL/SQL block to fetch records one by one using OPEN, FETCH, and CLOSE.</span>
+            <span class="schema-note">(Cursor Lifecycle)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_life IS SELECT ename FROM emp;
+  v_name emp.ename%TYPE;
+BEGIN
+  OPEN c_life;
+  FETCH c_life INTO v_name;
+  DBMS_OUTPUT.PUT_LINE('First record: ' || v_name);
+  FETCH c_life INTO v_name;
+  DBMS_OUTPUT.PUT_LINE('Second record: ' || v_name);
+  CLOSE c_life;
+END;
+                </div>
+                <div class="user-output-area">First record: BLAKE
+Second record: CLARK</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">7</span>
+            <span class="q-text">Write a PL/SQL block to display all employee records using cursor FOR LOOP.</span>
+            <span class="schema-note">(Cursor FOR LOOP)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_all IS SELECT * FROM emp;
+BEGIN
+  FOR r_emp IN c_all LOOP
+    DBMS_OUTPUT.PUT_LINE(r_emp.empno || ' - ' || r_emp.ename);
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">7698 - BLAKE
+7782 - CLARK
+7369 - SMITH
+7499 - ALLEN
+7521 - WARD
+7654 - MARTIN
+7844 - TURNER
+7876 - ADAMS
+7900 - JAMES
+7934 - MILLER
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">8</span>
+            <span class="q-text">Write a PL/SQL block to display employee names and jobs using cursor FOR LOOP.</span>
+            <span class="schema-note">(Cursor FOR LOOP)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+BEGIN
+  FOR r_emp IN (SELECT ename, job FROM emp) LOOP
+    DBMS_OUTPUT.PUT_LINE(r_emp.ename || ' works as ' || r_emp.job);
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">BLAKE works as MANAGER
+CLARK works as MANAGER
+SMITH works as CLERK
+ALLEN works as SALESMAN
+WARD works as SALESMAN
+MARTIN works as SALESMAN
+TURNER works as SALESMAN
+ADAMS works as CLERK
+JAMES works as CLERK
+MILLER works as CLERK
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">9</span>
+            <span class="q-text">Write a PL/SQL block to display employees from department 10 using cursor FOR LOOP.</span>
+            <span class="schema-note">(Cursor FOR LOOP + Condition)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_dept10 IS SELECT ename FROM emp WHERE deptno = 10;
+BEGIN
+  FOR r_emp IN c_dept10 LOOP
+    DBMS_OUTPUT.PUT_LINE('Dept 10 Employee: ' || r_emp.ename);
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">Dept 10 Employee: CLARK
+Dept 10 Employee: MILLER</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">10</span>
+            <span class="q-text">Write a PL/SQL block to calculate total salary using cursor FOR LOOP.</span>
+            <span class="schema-note">(Cursor FOR LOOP)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  v_total NUMBER := 0;
+BEGIN
+  FOR r_sal IN (SELECT sal FROM emp) LOOP
+    v_total := v_total + r_sal.sal;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('Grand Total: ' || v_total);
+END;
+                </div>
+                <div class="user-output-area">Grand Total: 17870.02</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">11</span>
+            <span class="q-text">Write a PL/SQL block to display employees with salary greater than average using cursor FOR LOOP.</span>
+            <span class="schema-note">(Cursor FOR LOOP + Subquery)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_avg_above IS 
+    SELECT ename, sal FROM emp WHERE sal > (SELECT AVG(sal) FROM emp);
+BEGIN
+  FOR r_emp IN c_avg_above LOOP
+    DBMS_OUTPUT.PUT_LINE(r_emp.ename || ' is paid above average: ' || r_emp.sal);
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">BLAKE is paid above average: 2036.67
+CLARK is paid above average: 1875
+ALLEN is paid above average: 2036.67
+WARD is paid above average: 2036.67
+MARTIN is paid above average: 2036.67
+TURNER is paid above average: 2036.67
+JAMES is paid above average: 2036.67
+MILLER is paid above average: 1875
+
+</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">12</span>
+            <span class="q-text">Write a PL/SQL block to declare a parameterized cursor that takes department number and displays employees of that department.</span>
+            <span class="schema-note">(Parameterized Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_dept (p_deptno NUMBER) IS 
+    SELECT ename FROM emp WHERE deptno = p_deptno;
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('--- Dept 20 ---');
+  FOR r_emp IN c_dept(20) LOOP
+    DBMS_OUTPUT.PUT_LINE(r_emp.ename);
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">--- Dept 20 ---
+SMITH
+ADAMS</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">13</span>
+            <span class="q-text">Write a PL/SQL block to fetch employees whose salary is greater than a given value using parameterized cursor.</span>
+            <span class="schema-note">(Parameterized Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_sal_limit (p_limit NUMBER) IS 
+    SELECT ename, sal FROM emp WHERE sal > p_limit;
+BEGIN
+  FOR r IN c_sal_limit(2500) LOOP
+    DBMS_OUTPUT.PUT_LINE(r.ename || ': ' || r.sal);
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">PL/SQL procedure successfully completed</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">14</span>
+            <span class="q-text">Write a PL/SQL block to display employees based on job role using parameterized cursor.</span>
+            <span class="schema-note">(Parameterized Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_job (p_job VARCHAR2) IS 
+    SELECT ename FROM emp WHERE job = p_job;
+BEGIN
+  FOR r IN c_job('CLERK') LOOP
+    DBMS_OUTPUT.PUT_LINE('Clerk: ' || r.ename);
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">Clerk: SMITH
+Clerk: ADAMS
+Clerk: JAMES
+Clerk: MILLER</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">15</span>
+            <span class="q-text">Write a PL/SQL block to calculate total salary of a given department using parameterized cursor.</span>
+            <span class="schema-note">(Parameterized Cursor + Aggregate)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_dept_sal (p_deptno NUMBER) IS 
+    SELECT sal FROM emp WHERE deptno = p_deptno;
+  v_sum NUMBER := 0;
+BEGIN
+  FOR r IN c_dept_sal(30) LOOP
+    v_sum := v_sum + r.sal;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('Total Sal for Dept 30: ' || v_sum);
+END;
+                </div>
+                <div class="user-output-area">Total Sal for Dept 30: 12220.02</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">16</span>
+            <span class="q-text">Write a PL/SQL block to pass multiple parameters (deptno, job) to cursor and display matching records.</span>
+            <span class="schema-note">(Parameterized Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_multi (p_dept NUMBER, p_job VARCHAR2) IS 
+    SELECT ename FROM emp WHERE deptno = p_dept AND job = p_job;
+BEGIN
+  FOR r IN c_multi(20, 'ANALYST') LOOP
+    DBMS_OUTPUT.PUT_LINE('Match: ' || r.ename);
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">PL/SQL procedure successfully completed</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">17</span>
+            <span class="q-text">Write a PL/SQL block to update salary of employees using cursor with FOR UPDATE.</span>
+            <span class="schema-note">(Updatable Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_upd IS SELECT * FROM emp FOR UPDATE;
+BEGIN
+  FOR r IN c_upd LOOP
+    UPDATE emp SET sal = sal + 100 WHERE empno = r.empno;
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">
+PL/SQL procedure successfully completed.</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">18</span>
+            <span class="q-text">Write a PL/SQL block to increase salary by 10% for employees using WHERE CURRENT OF.</span>
+            <span class="schema-note">(Updatable Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_sal_upd IS SELECT sal FROM emp FOR UPDATE;
+BEGIN
+  FOR r IN c_sal_upd LOOP
+    UPDATE emp SET sal = sal * 1.10 WHERE CURRENT OF c_sal_upd;
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">
+PL/SQL procedure successfully completed.</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">19</span>
+            <span class="q-text">Write a PL/SQL block to delete employees with salary less than 2000 using cursor.</span>
+            <span class="schema-note">(Updatable Cursor + DELETE)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_del IS SELECT * FROM emp WHERE sal < 2000 FOR UPDATE;
+BEGIN
+  FOR r IN c_del LOOP
+    DELETE FROM emp WHERE CURRENT OF c_del;
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area">
+PL/SQL procedure successfully completed.</div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">20</span>
+            <span class="q-text">Write a PL/SQL block to update job of employees using updatable cursor.</span>
+            <span class="schema-note">(Updatable Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_job_upd IS SELECT job FROM emp WHERE job = 'MANAGER' FOR UPDATE;
+BEGIN
+  FOR r IN c_job_upd LOOP
+    UPDATE emp SET job = 'SR MANAGER' WHERE CURRENT OF c_job_upd;
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">21</span>
+            <span class="q-text">Write a PL/SQL block to fetch records using cursor and modify values row-by-row.</span>
+            <span class="schema-note">(Updatable Cursor)</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+DECLARE
+  CURSOR c_mod IS SELECT comm FROM emp FOR UPDATE;
+BEGIN
+  FOR r IN c_mod LOOP
+    IF r.comm IS NULL THEN
+      UPDATE emp SET comm = 500 WHERE CURRENT OF c_mod;
+    END IF;
+  END LOOP;
+END;
+                </div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-col">
+            <h3>Top Products</h3>
+            <li>Manage Reputation</li>
+            <li>Power Tools</li>
+            <li>Managed Website</li>
+            <li>Marketing service</li>
+        </div>
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <li>Jobs</li>
+            <li>Brand Assets</li>
+            <li>Investor Relation</li>
+            <li>Terms of service</li>
+        </div>
+        <div class="footer-col">
+            <h3>Features</h3>
+            <li>Manage Reputation</li>
+            <li>Power Tools</li>
+            <li>Managed Website</li>
+            <li>Marketing service</li>
+        </div>
+        <div class="footer-col">
+            <h3>Resources</h3>
+            <li>Guides</li>
+            <li>Research</li>
+            <li>Experts</li>
+            <li>Marketing service</li>
+        </div>
+        <div class="footer-col">
+            <h3>News Letter</h3>
+            <p>You can trust us. we only send promo offers,</p>
+            <div class="subscribe">
+                <input type="email" placeholder="your Email address">
+                <a href="#" class="yellow" id="subscribe" onclick="myfunction()">SUBSCRIBE</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright 2024 All rights reserved | This is template is made by Mohit Rai</p>
+        </div>
+    </footer>
+
+    <script>
+        function myfunction(){
+            var a = confirm("You have subscribed us");
+        } 
+    </script>
+</body>
+</html>

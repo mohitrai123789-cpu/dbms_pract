@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL/SQL DCL & TCL Practice</title>
+
+<link rel="stylesheet" href="style.css">
+    <style>
+        /* Light theme systematic CSS matching plsqlif.html */
+        #table-section {
+            padding: 120px 8vw 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            padding: 25px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .q-number {
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            width: 35px;
+            height: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-right: 15px;
+        }
+
+        .q-text {
+            color: #1f2937;
+            font-weight: 500;
+            font-size: 1.15rem;
+            display: inline;
+        }
+
+        details {
+            margin-top: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px 20px;
+            cursor: pointer;
+            background-color: rgb(96, 105, 225);
+            color: aliceblue;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        summary:hover {
+            background-color: rgb(76, 85, 205);
+        }
+
+        .answer-content {
+            padding: 20px;
+            background: #f8fafc;
+            color: #1e293b;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .user-output-area {
+            background: #f0f9ff;
+            border: 2px dashed #0ea5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 100px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #1e293b;
+        }
+
+        .user-output-area::before {
+            content: "PASTE YOUR OUTPUT HERE:";
+            display: block;
+            color: #0ea5e9;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        h3 {
+            color: rgb(96, 105, 225);
+            margin-top: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+    <nav>
+        <div class="navigation">
+            <ul>
+                <li> <a href="index.html">HOME</a></li> 
+                <li><a href="table.html">INDEX</a></li>
+                <li><a class="active" href="#">DCL & TCL</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="table-section">
+        <h2 style="text-align: center; margin-bottom: 40px; color: #fafafc; margin-top:20px">DCL & TCL PRACTICE</h2>
+
+        <h3>🔑 DCL – GRANT</h3>
+
+        <div class="question-card">
+            <span class="q-number">1</span>
+            <span class="q-text">Grant SELECT privilege on EMP table to USER1.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">GRANT SELECT ON emp TO USER1;</div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">2</span>
+            <span class="q-text">Grant SELECT and INSERT privileges on EMP table to USER2.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">GRANT SELECT, INSERT ON emp TO USER2;</div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">3</span>
+            <span class="q-text">Grant SELECT privilege on EMP table to USER4 with GRANT OPTION.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">GRANT SELECT ON emp TO USER4 WITH GRANT OPTION;</div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">4</span>
+            <span class="q-text">Grant UPDATE privilege only on SAL column of EMP table to USER5.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">GRANT UPDATE (sal) ON emp TO USER5;</div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">5</span>
+            <span class="q-text">Grant privileges on EMP table to PUBLIC.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">GRANT SELECT ON emp TO PUBLIC;</div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <h3>🔒 DCL – REVOKE</h3>
+
+        <div class="question-card">
+            <span class="q-number">6</span>
+            <span class="q-text">Revoke SELECT privilege on EMP table from USER1.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">REVOKE SELECT ON emp FROM USER1;</div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">7</span>
+            <span class="q-text">Revoke GRANT OPTION from USER4 on EMP table.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">REVOKE GRANT OPTION FOR SELECT ON emp FROM USER4;</div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <h3>💾 TCL – COMMIT</h3>
+
+        <div class="question-card">
+            <span class="q-number">8</span>
+            <span class="q-text">Insert a new employee record into EMP table and commit the changes.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+INSERT INTO emp (empno, ename, sal) VALUES (8000, 'RAI', 3500);
+COMMIT;
+                </div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">9</span>
+            <span class="q-text">Update salary of employees in dept 10 and commit.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+UPDATE emp SET sal = sal + 500 WHERE deptno = 10;
+COMMIT;
+                </div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <h3>🔄 TCL – ROLLBACK</h3>
+
+        <div class="question-card">
+            <span class="q-number">10</span>
+            <span class="q-text">Insert a new employee into EMP table but rollback the transaction.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+INSERT INTO emp (empno, ename) VALUES (8001, 'TEMP');
+ROLLBACK;
+                </div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <h3>🌀 TCL – Advanced (SAVEPOINT)</h3>
+
+        <div class="question-card">
+            <span class="q-number">11</span>
+            <span class="q-text">Demonstrate use of SAVEPOINT in EMP table operations.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+INSERT INTO emp (empno, ename) VALUES (9001, 'Alpha');
+SAVEPOINT sp1;
+
+INSERT INTO emp (empno, ename) VALUES (9002, 'Beta');
+ROLLBACK TO sp1; -- Undoes Beta but keeps Alpha
+
+COMMIT; -- Finalizes Alpha
+                </div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+        <div class="question-card">
+            <span class="q-number">12</span>
+            <span class="q-text">Insert multiple employees, rollback one operation using SAVEPOINT, then commit remaining.</span>
+            <details>
+                <summary>Show Answer</summary>
+                <div class="answer-content">
+UPDATE emp SET sal = 4000 WHERE empno = 7788;
+SAVEPOINT update_done;
+
+DELETE FROM emp WHERE deptno = 30;
+ROLLBACK TO update_done; -- Keeps the update, cancels the delete
+
+COMMIT;
+                </div>
+                <div class="user-output-area"></div>
+            </details>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="copyright">
+            <p>Copyright 2024 All rights reserved | This is template is made by Mohit Rai</p>
+        </div>
+    </footer>
+</body>
+</html>
